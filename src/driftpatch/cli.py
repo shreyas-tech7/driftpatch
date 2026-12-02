@@ -7,7 +7,9 @@ import sys
 from pathlib import Path
 
 from . import __version__, differ, finder, guard, oasdiff, pipeline, report
-from .proposer_llm import Endpoint, LLMProposer
+from .bench import ManifestError
+from .oasdiff import OasdiffError
+from .proposer_llm import Endpoint, LLMProposer, RecordError, ReplayMissing
 from .proposer_rule import RuleProposer
 from .spec import SpecError, load_spec
 from .verifier import detect_language, verify
@@ -236,6 +238,11 @@ def main(argv=None):
         with guard.guarded(_allowed_hosts(args)):
             return args.func(args)
     except (SpecError, FileNotFoundError, json.JSONDecodeError) as err:
+        print(f"driftpatch: error: {err}", file=sys.stderr)
+        return 2
+    except (ReplayMissing, RecordError, ManifestError, OasdiffError) as err:
+        # A known stop inside a run (no recording, model endpoint refused, frozen suite edited, oasdiff failed).
+        # Report it in one line instead of a traceback.
         print(f"driftpatch: error: {err}", file=sys.stderr)
         return 2
 

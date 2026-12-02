@@ -46,3 +46,11 @@ def test_bad_spec_is_a_clean_error(tmp_path, capsys):
 
 def test_missing_file_is_a_clean_error(tmp_path, capsys):
     assert main(["diff", str(tmp_path / "nope.json"), str(V2)]) == 2
+
+
+def test_llm_run_without_a_recording_is_a_clean_error(tmp_path, capsys):
+    """Replay mode with no recording stops in one line with exit 2, not a traceback."""
+    argv = ["run", str(V1), str(V2), str(PY_CLIENT), "--proposer", "llm", "--fixtures", str(tmp_path / "none"), "--out", str(tmp_path / "out")]
+    assert main(argv) == 2
+    err = capsys.readouterr().err
+    assert "driftpatch: error: no recording" in err and "Traceback" not in err
