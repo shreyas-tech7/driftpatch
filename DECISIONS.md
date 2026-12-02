@@ -1,5 +1,19 @@
 # Decisions
 
+Newest entry on top, right after the --- line. New entries use the D-00X format. The one line entries below the new ones are the original build log, kept as written.
+
+---
+
+## D-001: December 2026 cleanup
+- Date: 2026-12-02
+- Status: Accepted
+- Decision: December 2026 cleanup: standard files, CI checks, fixes listed in PR. Added AGENTS.md, RUNBOOK.md, SCOPE.md, evals/cases.jsonl and .gitattributes, a hygiene CI job (required files, no tracked env files, gitleaks), and a clean error for known run stops in the command line.
+- Why: Every repo now has the same agent rules, the same safety checks in CI and a runbook. A missing LLM recording crashed `driftpatch run` with a traceback.
+- Options we skipped: Moving the existing one line entries into the new format (it would rewrite history for no gain). An ERROR state in the pipeline (bigger change, and the command line catch covers the user facing crash).
+- Undo cost: low. Revert the merge commit.
+
+## Original build log
+
 One line per choice: the options weighed and the reason.
 
 - 2026-11-20 Name: picked `driftpatch` (options: driftpatch, patchdrift, specdrift). PyPI `https://pypi.org/pypi/driftpatch/json` and npm `https://registry.npmjs.org/driftpatch` both answered 404 on 2026-11-20. The brief records a clean web check on 2026-11-19. It matches the repo name, so no rename step.

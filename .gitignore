@@ -13,3 +13,8 @@ dist/
 data/census-cache/
 node_modules/
 .driftpatch-junit.xml
+.env.*
+!.env.example
+*.pem
+*.key
+settings.local.json
