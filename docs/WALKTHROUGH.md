@@ -6,7 +6,10 @@ A tour of every file, in the order that makes the code easiest to learn. Read it
 
 - `README.md`: what driftpatch does, the results and the run guide. Its number blocks are written by `readme.py`.
 - `PROJECT_CONTEXT.md`: the one-page summary for an agent or a new reader.
-- `CLAUDE.md`: the reading order for an AI agent working in the repo.
+- `CLAUDE.md`: the reading order for an AI agent working in the repo. It loads `AGENTS.md`.
+- `AGENTS.md`: the shared agent rules, the commands and the folder map.
+- `RUNBOOK.md`: how to start, stop, roll back and check the tool, and how to rotate a key.
+- `SCOPE.md`: what the LLM proposer may do alone and what needs a person.
 - `docs/build/BUILD_PROMPT.md`: the full prompt the build followed.
 - `docs/PLAN.md`: the build order and why the baseline comes first.
 - `LICENSE`: MIT, copyright Shreyas.
@@ -77,16 +80,19 @@ A tour of every file, in the order that makes the code easiest to learn. Read it
 - `tests/test_census.py`: the census with fake tags and downloads.
 - `tests/test_readme_sync.py`: the README blocks follow `results/`.
 - `tests/test_repo_quality.py`: the quality bar, the study kit and the hand-off files.
+- `tests/test_evals.py`: every case in `evals/cases.jsonl` names a test that exists.
+- `evals/cases.jsonl`: behaviour cases for the LLM proposer and the guard, one JSON object per line.
 
 ## 7. Running and shipping
 
 - `init.sh`: install, lint, test. Run it before and after any change.
 - `pyproject.toml`: the package, the `driftpatch` script, pytest and ruff settings.
-- `.github/workflows/ci.yml`: CI on Python 3.11, the same steps as `init.sh` plus the `--check` steps.
+- `.github/workflows/ci.yml`: CI on Python 3.11, the same steps as `init.sh` plus the `--check` steps, and a hygiene job (required files, no tracked env files, gitleaks).
 - `.github/ISSUE_TEMPLATE/`: bug and feature templates.
 - `.pre-commit-config.yaml`: the gitleaks hook.
-- `.env.example`: the one optional variable, `GROQ_API_KEY`.
-- `.gitignore`: keeps the venv, outputs and the census cache out of git.
+- `.env.example`: the optional key names for LLM record mode, `GROQ_API_KEY` and `OPENROUTER_API_KEY`.
+- `.gitignore`: keeps the venv, outputs, env files, keys and the census cache out of git.
+- `.gitattributes`: LF line endings for text and binary for images.
 - `feature_list.json`: every feature with its test command and whether it passes.
 - `CHANGELOG.md` and `CONTRIBUTING.md`: release notes and how to change the code.
 

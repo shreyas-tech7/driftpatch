@@ -8,6 +8,10 @@ driftpatch reads two versions of an OpenAPI spec, lists the breaking changes, fi
 
 Teams that keep a hand-written client for an API they do not own, and reviewers who want proof before they merge a fix.
 
+## Stack
+
+Python 3.11 or newer with no runtime dependencies. pytest and ruff for development. Node 22 runs the TypeScript sample client tests. oasdiff is optional. GitHub Actions runs CI.
+
 ## Pieces
 
 - `src/driftpatch/spec.py`: load and resolve specs.
@@ -41,6 +45,18 @@ Teams that keep a hand-written client for an API they do not own, and reviewers 
 - `driftpatch census`: the census (needs the network).
 - `driftpatch readme`: rewrite the README tables.
 
+## Agent files
+
+- `AGENTS.md`: the shared agent rules and the commands for this repo.
+- `RUNBOOK.md`: start, stop, roll back, health checks, key rotation, common errors.
+- `SCOPE.md` and `evals/cases.jsonl`: what the LLM proposer may and may not do, with the tests that prove it.
+
 ## Status
 
-See PROGRESS.md and feature_list.json.
+Finished portfolio piece, in maintenance. See PROGRESS.md and feature_list.json. F15 (LLM numbers) is blocked, see BLOCKERS.md.
+
+## Next work
+
+1. Record LLM answers with a free key and fill the LLM rows (F15).
+2. Try driftpatch on one real hand-written client.
+3. Let the client base URL variable be set by a flag instead of the fixed `ACME_BASE_URL`.

@@ -145,7 +145,30 @@ Record mode saves each answer under `fixtures/llm/`, so later runs replay offlin
 | --- | --- |
 | 0 | Success, or a verified patch, or no breaking changes |
 | 1 | No patch, a failed verification, or a README that is out of date |
-| 2 | A spec or file that cannot be read |
+| 2 | A spec or file that cannot be read, or a run that stopped on a known error such as a missing LLM recording |
+
+### Environment variables
+
+Only LLM record mode reads a key. The names are in `.env.example`: `GROQ_API_KEY` (the default) and `OPENROUTER_API_KEY` (with `--llm-key-env`). Keep keys in your shell or a local `.env` file. Never commit one.
+
+### Deploy
+
+There is nothing to deploy. driftpatch is a local command line tool. Releases are tags made by the owner, see `docs/HUMAN_STEPS.md`. Day to day steps are in [RUNBOOK.md](RUNBOOK.md).
+
+### Folder map
+
+| Folder | What is in it |
+| --- | --- |
+| `src/driftpatch/` | The package. The pipeline, differ, finder, mock server, verifier, proposers and guard |
+| `tests/` | The pytest suite. It runs offline |
+| `examples/acme/` | An invented API spec and two sample clients |
+| `bench/cases/` | The frozen benchmark cases |
+| `results/` | Benchmark and census results. This README reads its numbers from here |
+| `scripts/` | Case builder, site builder, link checker and demo script |
+| `evals/` | Behaviour cases for the LLM proposer and the guard |
+| `docs/` | Walkthrough, census, release check and the build prompt |
+
+Agent rules are in [AGENTS.md](AGENTS.md). What the LLM proposer may do is in [SCOPE.md](SCOPE.md).
 
 ## Limits
 

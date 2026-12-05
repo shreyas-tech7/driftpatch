@@ -60,3 +60,26 @@ jobs:
           .venv/bin/python scripts/make_social_preview.py --check
       - name: Links
         run: .venv/bin/python scripts/check_links.py
+
+  hygiene:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Required files
+        run: |
+          missing=0
+          for f in AGENTS.md CLAUDE.md README.md .env.example .gitignore; do
+            [ -f "$f" ] || { echo "missing: $f"; missing=1; }
+          done
+          exit "$missing"
+      - name: No tracked env files
+        run: |
+          bad=$(git ls-files | grep -E '(^|/)\.env(\..*)?$' | grep -vE '(^|/)\.env\.example$' || true)
+          if [ -n "$bad" ]; then echo "tracked env files:"; echo "$bad"; exit 1; fi
+      - name: gitleaks (full history)
+        run: |
+          curl -sSfL https://github.com/gitleaks/gitleaks/releases/download/v8.21.2/gitleaks_8.21.2_linux_x64.tar.gz | tar -xz gitleaks
+          ./gitleaks git --redact --no-banner .
